@@ -7,9 +7,8 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <title>Hexasolv POS — Fast Billing</title>
 <link rel="icon" type="image/png" href="{{ asset('images/codicesync_logo.png') }}"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
-<link href="{{ asset('css/alex-voice-assistant.css') }}?v={{ @filemtime(public_path('css/alex-voice-assistant.css')) ?: time() }}" rel="stylesheet"/>
 <style>
   .custom-table thead th {
     font-size: 13px; color: #6c757d; font-weight: 500;
@@ -1938,6 +1937,5 @@ document.addEventListener('keydown', e => {
     document.addEventListener('DOMContentLoaded', init);
   })();
 </script>
-<script src="{{ asset('js/alex-voice-assistant.js') }}?v={{ filemtime(public_path('js/alex-voice-assistant.js')) }}"></script>
 </body>
 </html>

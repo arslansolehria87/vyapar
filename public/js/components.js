@@ -226,20 +226,6 @@
       permission: null,
     },
     {
-      label: '<span style="color:#059669;font-weight:700;">🏪 آسان کریانہ پورٹل</span>',
-      icon: 'fa-store',
-      href: '/dashboard/asan-dukan',
-      dataPage: 'asan-dukan',
-      permission: null,
-    },
-    {
-      label: '<span style="color:#5813BC;font-weight:700;">📖 روزانہ ادھار رجسٹر</span>',
-      icon: 'fa-book-bookmark',
-      href: '/dashboard/udhar-register',
-      dataPage: 'udhar-register',
-      permission: 'sales.view',
-    },
-    {
       label: 'User Management',
       icon: 'fa-users-gear',
       permission: 'roles.view',
@@ -382,7 +368,6 @@
   permission: 'sales.sale_return'
 },
         { label: 'Hexasolv POS', href: '/dashboard/sales/pos', dataPage: 'pos', permission: 'sales.pos', saasFeature: 'pos' },
-        { label: 'روزانہ ادھار رجسٹر (Udhar Book)', href: '/dashboard/udhar-register', dataPage: 'udhar-register', permission: 'sales.view' },
       ],
     },
     {
@@ -690,13 +675,7 @@
     <span class="phone-number" style="font-weight: 700; color: #121214;">0371-0045282 / 0321-4530103</span> |
     <a href="mailto:support@hexasolv.com" style="color: #121214; text-decoration: none; font-weight: 600;"><i class="fa-regular fa-envelope me-1" style="color: #AC22CB;"></i>support@hexasolv.com</a>
   </div>
-  <div class="navbar-right" style="display:flex;align-items:center;gap:6px;">
-    <button type="button" id="hexasolvModeToggleBtn" onclick="toggleHexasolvMode()" class="btn btn-sm" style="background:linear-gradient(135deg, #16a34a, #059669);color:#fff;border-radius:20px;font-weight:700;font-size:11.5px;padding:4px 10px;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;">
-      <i class="fa-solid fa-store"></i> <span id="hexasolvModeToggleText">آسان دکان موڈ</span>
-    </button>
-    <a href="/dashboard/asan-dukan" class="btn btn-sm btn-outline-secondary" style="font-size:11.5px;padding:3px 8px;border-radius:6px;text-decoration:none;" title="آسان کریانہ پورٹل">
-      🏪 پورٹل
-    </a>
+  <div class="navbar-right">
   </div>
 </nav>
 
@@ -1225,59 +1204,28 @@ window.saveNavRename = async function() {
     if (!document.getElementById('mobileBottomNav')) {
       const mobileBottomNavHTML = `
       <nav class="mobile-bottom-nav" id="mobileBottomNav">
-        <a href="/dashboard/asan-dukan" class="mob-nav-item ${currentPath.includes('asan-dukan') ? 'active' : ''}">
-          <i class="fa-solid fa-store"></i>
-          <span>آسان دکان</span>
+        <a href="/dashboard" class="mob-nav-item ${currentPath === '/dashboard' ? 'active' : ''}">
+          <i class="fa-solid fa-house"></i>
+          <span>Home</span>
         </a>
-        <a href="/dashboard/udhar-register" class="mob-nav-item ${currentPath.includes('udhar-register') ? 'active' : ''}">
-          <i class="fa-solid fa-book-bookmark"></i>
-          <span>ادھار رجسٹر</span>
+        <a href="/dashboard/sales" class="mob-nav-item ${isActive('/dashboard/sales')}">
+          <i class="fa-solid fa-file-invoice-dollar"></i>
+          <span>Sales</span>
         </a>
-        <button type="button" class="mob-nav-item mob-voice-btn" onclick="window.AlexVoiceAssistant && window.AlexVoiceAssistant.openVoiceModal()" style="background:linear-gradient(135deg, #5813BC, #AC22CB);color:#fff!important;border:none;border-radius:50%;width:50px;height:50px;margin-top:-20px;box-shadow:0 4px 18px rgba(88,19,188,0.55);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 50px;" title="وائس بل و کھاتہ بولیں">
-          <i class="fa-solid fa-microphone" style="font-size:20px;color:#fff;"></i>
-        </button>
+        <a href="/dashboard/sales/pos" class="mob-nav-item mob-pos-btn">
+          <i class="fa-solid fa-cash-register"></i>
+        </a>
         <a href="/dashboard/items" class="mob-nav-item ${isActive('/dashboard/items')}">
           <i class="fa-solid fa-boxes-stacked"></i>
-          <span>اسٹاک</span>
+          <span>Items</span>
         </a>
         <a href="/dashboard/parties" class="mob-nav-item ${isActive('/dashboard/parties')}">
           <i class="fa-solid fa-users"></i>
-          <span>کھاتے</span>
+          <span>Parties</span>
         </a>
       </nav>`;
       document.body.insertAdjacentHTML('beforeend', mobileBottomNavHTML);
     }
-
-    // Simple Mode vs Full ERP logic
-    window.toggleHexasolvMode = function() {
-      const isSimple = localStorage.getItem('hexasolv_simple_mode') === 'true';
-      if (isSimple) {
-        localStorage.setItem('hexasolv_simple_mode', 'false');
-      } else {
-        localStorage.setItem('hexasolv_simple_mode', 'true');
-      }
-      updateModeUI();
-    };
-
-    function updateModeUI() {
-      const isSimple = localStorage.getItem('hexasolv_simple_mode') === 'true';
-      const textEl = document.getElementById('hexasolvModeToggleText');
-      const btnEl = document.getElementById('hexasolvModeToggleBtn');
-      if (isSimple) {
-        document.body.classList.add('asan-dukan-mode');
-        if (textEl) textEl.textContent = 'آسان دکان موڈ (آن)';
-        if (btnEl) btnEl.style.background = 'linear-gradient(135deg, #16a34a, #059669)';
-      } else {
-        document.body.classList.remove('asan-dukan-mode');
-        if (textEl) textEl.textContent = 'مکمل ERP موڈ';
-        if (btnEl) btnEl.style.background = 'linear-gradient(135deg, #475569, #334155)';
-      }
-    }
-
-    if (localStorage.getItem('hexasolv_simple_mode') === null) {
-      localStorage.setItem('hexasolv_simple_mode', 'true');
-    }
-    updateModeUI();
 
     // Hamburger toggle
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
@@ -1938,7 +1886,6 @@ const searchDatabase = [
     { name: 'Settings', url: '/dashboard/settings/general' },
   ]},
   { category: 'Sales', items: [
-    { name: 'Daily Udhar Register (روزانہ ادھار رجسٹر)', url: '/dashboard/udhar-register' },
     { name: 'Create Sale Invoice', url: '/dashboard/sale/create' },
     { name: 'Estimate / Quotation', url: '/dashboard/sales/estimate' },
     { name: 'Create Estimate', url: '/dashboard/estimates/create' },

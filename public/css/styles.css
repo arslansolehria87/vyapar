@@ -1680,35 +1680,8 @@ body.sidebar-compact .sidebar-nav .sidebar-submenu .nav-link span {
   }
 }
 
-/* ── Hexasolv: Asan Dukan (Simple Village Mode) Rules ── */
-body.asan-dukan-mode .sidebar .nav-item[data-page="brokers"],
-body.asan-dukan-mode .sidebar .nav-item[data-page="estimate"],
-body.asan-dukan-mode .sidebar .nav-item[data-page="proforma-invoice"],
-body.asan-dukan-mode .sidebar .nav-item[data-page="sale-order"],
-body.asan-dukan-mode .sidebar .nav-item[data-page="delivery-challan"],
-body.asan-dukan-mode .sidebar .nav-item[data-page="purchase-order"],
-body.asan-dukan-mode .sidebar .nav-item[data-page="bank-accounts"],
-body.asan-dukan-mode .sidebar .nav-item[data-page="loan-accounts"],
-body.asan-dukan-mode .sidebar .nav-item[data-page="cheques"],
-body.asan-dukan-mode .sidebar .nav-item[data-page="roles"],
-body.asan-dukan-mode .sidebar .nav-item[data-page="users"],
-body.asan-dukan-mode .sidebar li:has(a[href*="utilities"]),
-body.asan-dukan-mode .sidebar li:has(a[href*="settings"]),
-body.asan-dukan-mode .sidebar li:has(a[href*="reports"]) {
-  display: none !important;
-}
-
 /* ── Mobile Responsive Enhancements ── */
 @media (max-width: 768px) {
-  .mob-voice-btn {
-    animation: voiceOrbPulse 1.8s infinite ease-in-out;
-  }
-  @keyframes voiceOrbPulse {
-    0% { transform: scale(1); box-shadow: 0 4px 14px rgba(88,19,188,0.5); }
-    50% { transform: scale(1.08); box-shadow: 0 8px 24px rgba(172,34,203,0.7); }
-    100% { transform: scale(1); box-shadow: 0 4px 14px rgba(88,19,188,0.5); }
-  }
-
   .container-fluid {
     padding-left: 8px !important;
     padding-right: 8px !important;

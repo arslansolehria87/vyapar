@@ -5,6 +5,7 @@ namespace App\Providers;
 use Dotenv\Dotenv;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Schema;
 
@@ -21,6 +22,10 @@ class AppServiceProvider extends ServiceProvider
 
         // Use Bootstrap 5 pagination styles by default (instead of Tailwind)
         Paginator::useBootstrapFive();
+
+        if ($this->app->environment('production')) {
+            URL::forceScheme('https');
+        }
     }
 
     private function syncRuntimeEnvironmentDatabaseConfig(): void
