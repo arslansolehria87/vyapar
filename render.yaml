@@ -1,13 +1,13 @@
 services:
   - type: web
-    name: hexasolv-vyapar
+    name: karobar-pos
     runtime: docker
     plan: free
     region: singapore
     healthCheckPath: /up
     envVars:
       - key: APP_NAME
-        value: Hexasolv
+        value: Karobar POS
       - key: APP_ENV
         value: production
       - key: APP_DEBUG

@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hexasolv — Sales Invoices</title>
+  <title>Karobar POS — Sales Invoices</title>
   <link rel="icon" type="image/png" href="{{ asset('images/codicesync_logo.png') }}"/>
-  <meta name="description" content="Manage and track sales invoices in Hexasolv.">
+  <meta name="description" content="Manage and track sales invoices in Karobar POS.">
   <meta name="csrf-token" content="{{ csrf_token() }}">
 
   <!-- Bootstrap 5 CSS -->

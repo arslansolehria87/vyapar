@@ -1,5 +1,5 @@
-// Hexasolv POS Service Worker
-const CACHE_NAME = 'hexasolv-pos-v2';
+// Karobar POS Service Worker
+const CACHE_NAME = 'karobar-pos-v2';
 const ASSETS_TO_CACHE = [
   '/manifest.json',
   '/images/icon-192.png',

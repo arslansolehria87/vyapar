@@ -87,13 +87,13 @@
       .join('');
   };
 
-  let rawUserName = appUser?.name || 'Hexasolv';
+  let rawUserName = appUser?.name || 'Karobar POS';
   if (rawUserName.toLowerCase().includes('waqas') || rawUserName.toLowerCase().includes('grocery')) {
-    rawUserName = 'Hexasolv';
+    rawUserName = 'Karobar POS';
   }
   const userName = rawUserName;
-  const tenantCompanyName = window.App?.companyName || 'Hexasolv';
-  const userInitials = 'HS';
+  const tenantCompanyName = window.App?.companyName || 'Karobar POS';
+  const userInitials = 'KP';
   const currentUrl = window.location.pathname;
   const sidebarVisibilityStorageKey = 'vyaparGeneralSidebarConfig';
   const sidebarVisibilityEndpoint = '/dashboard/settings/general/sidebar-config';
@@ -367,7 +367,7 @@
   dataPage: 'sale-return',
   permission: 'sales.sale_return'
 },
-        { label: 'Hexasolv POS', href: '/dashboard/sales/pos', dataPage: 'pos', permission: 'sales.pos', saasFeature: 'pos' },
+        { label: 'Karobar POS', href: '/dashboard/sales/pos', dataPage: 'pos', permission: 'sales.pos', saasFeature: 'pos' },
       ],
     },
     {
@@ -552,16 +552,16 @@
     </ul>
 
     <div class="sidebar-promo">
-      <span class="promo-badge" style="background: linear-gradient(135deg, #5813BC, #AC22CB); color: #fff;">Hexasolv</span>
+      <span class="promo-badge" style="background: linear-gradient(135deg, #5813BC, #AC22CB); color: #fff;">Karobar POS</span>
       <h6>EARLY BIRD OFFER</h6>
       <p>Upto <strong>50% OFF</strong> on all plans. Limited time only!</p>
       <button class="btn-promo" style="background: linear-gradient(135deg, #5813BC, #AC22CB);">Buy Now</button>
     </div>
 
     <div class="sidebar-company" id="sidebarCompany">
-      <div class="company-avatar" style="background: linear-gradient(135deg, #5813BC, #AC22CB); color: #fff; font-weight: 800;">HS</div>
+      <div class="company-avatar" style="background: linear-gradient(135deg, #5813BC, #AC22CB); color: #fff; font-weight: 800;">KP</div>
       <div class="company-info">
-        <div class="company-name">Hexasolv</div>
+        <div class="company-name">Karobar POS</div>
         <div class="company-role">Admin</div>
       </div>
       ${logoutUrl && window.App?.isAuthenticated ? `
@@ -586,8 +586,8 @@
       <i class="fa-solid fa-bars"></i>
     </button>
     <span class="brand-logo" style="display:inline-flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-0.3px;">
-      <img src="/images/codice-sync-logo.png" alt="Hexasolv" style="height:24px;width:auto;object-fit:contain;">
-      <span>Hexa<span style="color:#AC22CB;font-weight:600;">solv</span></span>
+      <img src="/images/codice-sync-logo.png" alt="Karobar POS" style="height:24px;width:auto;object-fit:contain;">
+      <span>Karobar <span style="color:#AC22CB;font-weight:600;">POS</span></span>
     </span>
 
     <!-- ── Company dropdown ── -->
@@ -673,7 +673,7 @@
   <div class="navbar-center">
     Customer Support : <i class="fa-solid fa-phone" style="color: #5813BC;"></i>
     <span class="phone-number" style="font-weight: 700; color: #121214;">0371-0045282 / 0321-4530103</span> |
-    <a href="mailto:support@hexasolv.com" style="color: #121214; text-decoration: none; font-weight: 600;"><i class="fa-regular fa-envelope me-1" style="color: #AC22CB;"></i>support@hexasolv.com</a>
+    <a href="mailto:support@karobarpos.com" style="color: #121214; text-decoration: none; font-weight: 600;"><i class="fa-regular fa-envelope me-1" style="color: #AC22CB;"></i>support@karobarpos.com</a>
   </div>
   <div class="navbar-right">
   </div>

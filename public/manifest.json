@@ -1,6 +1,6 @@
 {
-  "name": "Hexasolv POS & ERP",
-  "short_name": "Hexasolv",
+  "name": "Karobar POS & ERP",
+  "short_name": "Karobar POS",
   "start_url": "/login",
   "display": "standalone",
   "orientation": "any",

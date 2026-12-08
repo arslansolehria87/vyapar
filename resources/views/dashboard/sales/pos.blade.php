@@ -5,7 +5,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<title>Hexasolv POS — Fast Billing</title>
+<title>Karobar POS — Fast Billing</title>
 <link rel="icon" type="image/png" href="{{ asset('images/codicesync_logo.png') }}"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
@@ -392,8 +392,8 @@ html,body{height:100%;overflow:hidden;font-family:'Inter',sans-serif;font-size:1
 <div class="app-bar">
   <div style="display:flex;align-items:center;gap:2px">
     <div class="brand" style="display:flex;align-items:center;gap:7px;">
-      <img src="{{ asset('images/codicesync_logo.png') }}" alt="Hexasolv" style="height:22px;width:auto;object-fit:contain;vertical-align:middle;"/>
-      <span style="font-weight:700;font-size:14px;background:linear-gradient(135deg,#5813BC,#AC22CB);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-0.2px;">Hexasolv POS</span>
+      <img src="{{ asset('images/codicesync_logo.png') }}" alt="Karobar POS" style="height:22px;width:auto;object-fit:contain;vertical-align:middle;"/>
+      <span style="font-weight:700;font-size:14px;background:linear-gradient(135deg,#5813BC,#AC22CB);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-0.2px;">Karobar POS</span>
     </div>
     <div class="menu-btns">
       <button>Company</button>
@@ -406,7 +406,7 @@ html,body{height:100%;overflow:hidden;font-family:'Inter',sans-serif;font-size:1
   <div class="support">
     <span>Customer Support: 📞 <strong>0371-0045282 / 0321-4530103</strong></span>
     <span>|</span>
-    <a href="mailto:support@hexasolv.com">support@hexasolv.com</a>
+    <a href="mailto:support@karobarpos.com">support@karobarpos.com</a>
   </div>
   <div class="win-btns">
     <button title="Minimize">─</button>
@@ -1360,7 +1360,7 @@ function sendBillViaWhatsApp() {
 
   const bill = currentSavedBill;
   const divider = '━━━━━━━━━━━━━━━━━━━━';
-  let msg = `*Hexasolv POS — Digital Sale Receipt*\n`;
+  let msg = `*Karobar POS — Digital Sale Receipt*\n`;
   msg += `${divider}\n`;
   msg += `🧾 *Bill No:* #${bill.billNo}\n`;
   msg += `📅 *Date:* ${formatDateDisplay(selectedDate)}\n`;
@@ -1384,7 +1384,7 @@ function sendBillViaWhatsApp() {
   msg += `${divider}\n`;
   msg += `🙏 *Thank you for your purchase!*\n`;
   msg += `📞 Support: 0371-0045282 / 0321-4530103\n`;
-  msg += `✉️ support@hexasolv.com\n`;
+  msg += `✉️ support@karobarpos.com\n`;
 
   const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`;
   window.open(waUrl, '_blank');

@@ -8,8 +8,8 @@
   <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('favicon.png') }}?v={{ @filemtime(public_path('favicon.png')) ?: time() }}">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v={{ @filemtime(public_path('favicon-32x32.png')) ?: time() }}">
   <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v={{ @filemtime(public_path('favicon.ico')) ?: time() }}">
-  <title>@yield('title', 'Hexasolv')</title>
-  <meta name="description" content="@yield('description', 'Hexasolv POS & Business Management')">
+  <title>@yield('title', 'Karobar POS')</title>
+  <meta name="description" content="@yield('description', 'Karobar POS & Business Management')">
   <meta name="csrf-token" content="{{ csrf_token() }}">
 
   <!-- PWA Mobile App Support -->
@@ -18,7 +18,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Hexasolv POS">
+  <meta name="apple-mobile-web-app-title" content="Karobar POS">
   <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
 
   <!-- Bootstrap 5 CSS -->

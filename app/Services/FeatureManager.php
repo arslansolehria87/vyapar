@@ -7,7 +7,7 @@ use App\Models\Company;
 class FeatureManager
 {
     /**
-     * Complete list of modular features available in Hexasolv.
+     * Complete list of modular features available in Karobar POS.
      */
     public static function getAllFeatures(): array
     {
